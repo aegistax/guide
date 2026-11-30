@@ -633,7 +633,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
     9:  [{tag:'공통', label:'원천세 (8월 지급분)', date:'9월 10일'}, {tag:'공통', label:'4대보험 납부 (8월분)', date:'9월 10일'}, {tag:'공통', label:'세금계산서 발급 (8월 공급분)', date:'9월 10일'}, {tag:'공통', label:'재산세 납부(주택 2기분·건축물 등)', date:'9월 30일'}],
     10: [{tag:'공통', label:'원천세 (9월 지급분)', date:'10월 10일'}, {tag:'공통', label:'4대보험 납부 (9월분)', date:'10월 10일'}, {tag:'공통', label:'세금계산서 발급 (9월 공급분)', date:'10월 10일'}, {tag:'법인', label:'부가가치세 2기 예정신고', date:'10월 25일'}, {tag:'개인', label:'부가세 예정고지(일반과세자)', date:'10월 25일'}],
     11: [{tag:'공통', label:'원천세 (10월 지급분)', date:'11월 10일'}, {tag:'공통', label:'4대보험 납부 (10월분)', date:'11월 10일'}, {tag:'공통', label:'세금계산서 발급 (10월 공급분)', date:'11월 10일'}, {tag:'개인', label:'종합소득세 중간예납', date:'11월 30일'}],
-    12: [{tag:'공통', label:'원천세 (11월 지급분)', date:'12월 10일'}, {tag:'공통', label:'4대보험 납부 (11월분)', date:'12월 10일'}, {tag:'공통', label:'세금계산서 발급 (11월 공급분)', date:'12월 10일'}]
+    12: [{tag:'공통', label:'원천세 (11월 지급분)', date:'12월 10일'}, {tag:'공통', label:'4대보험 납부 (11월분)', date:'12월 10일'}, {tag:'공통', label:'세금계산서 발급 (11월 공급분)', date:'12월 10일'}, {tag:'공통', label:'자동차세 납부 (2기분)', date:'12월 31일', noOv:true}]
   };
 
   var HOLIDAYS = {
@@ -728,7 +728,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
   }
   function yearItems(m, type){
     return (SCHEDULE[m]||[]).filter(function(it){
-      if(RECUR.test(it.label)) return false;
+      if(RECUR.test(it.label)||it.noOv) return false;
       return !type || it.tag==='공통' || it.tag===type;
     });
   }
