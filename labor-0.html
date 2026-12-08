@@ -575,22 +575,38 @@ window.addEventListener("scroll",on,{passive:true});on();
 document.querySelectorAll(".cl-toc-m a").forEach(function(a){a.addEventListener("click",function(){var d=document.querySelector(".cl-toc-m");if(d)d.open=false;});});})();</script>
 </section>
 
-<style>.ft-links{margin:8px 0 0; font-size:13px;} .ft-links a{color:var(--ink-faint); text-decoration:underline; text-underline-offset:3px;} .nav-link{text-decoration:none;} .nav-link::after{display:none;} .step-btn,.copy-btn,.calc-back,.form-dl-btn,.fm-pdf{border-radius:12px !important;} .seg{border-radius:12px !important;} .seg-btn{border-radius:8px !important;} footer{padding:28px 0 32px;} footer .office-box h3,footer .office-box .meta,footer .office-box .disclaimer{font-size:13px !important; font-weight:400 !important; color:var(--ink-faint) !important;} .office-box .meta{line-height:1.5; margin-top:6px;} .disclaimer{line-height:1.5; margin-top:10px; padding-top:10px; border-top:1px solid var(--line);}</style><footer>
+<style>.ft-links{margin:8px 0 0; font-size:13px;} .ft-links a{color:var(--ink-faint); text-decoration:underline; text-underline-offset:3px;} .nav-link{text-decoration:none;} .nav-link::after{display:none;} .step-btn,.copy-btn,.calc-back,.form-dl-btn,.fm-pdf{border-radius:12px !important;} .seg{border-radius:12px !important;} .seg-btn{border-radius:8px !important;} footer{padding:28px 0 32px;} footer .office-box h3,footer .office-box .meta,footer .office-box .disclaimer{font-size:13px !important; font-weight:400 !important; color:var(--ink-faint) !important;} .office-box .meta{line-height:1.5; margin-top:6px;} .disclaimer{line-height:1.5; margin-top:10px; padding-top:10px; border-top:1px solid var(--line);}</style><footer class="sf">
   <div class="wrap">
-    <div class="office-box">
-      <h3>이지스세무회계컨설팅</h3>
-      <div class="meta">
-        대표 세무사 : 남궁찬호 · 사업자등록번호: 881-01-03612<br>
-        서울 강동구 고덕비즈밸리로 26, B동 226호 (강동U1센터)<br>
-        02-6072-0526 · mail@aegistax.kr
-      </div>
-      <div class="disclaimer">
-        본 사이트에서 제공하는 정보는 참고자료로만 활용하시기 바라며, 정확한 판단 또는 계산은 세무사 상담을 통해 확인하시기 바랍니다.<br>
-        ⓒ 2026 이지스세무회계컨설팅
-      </div>
-      <p class="ft-links"><a href="privacy.html">개인정보 처리방침</a></p>
-    </div>
+    <div class="sf-row"><span class="sf-brand">© 이지스세무회계컨설팅</span>
+      <nav class="sf-links" aria-label="사이트 정보"><button type="button" class="sf-biz-btn" aria-expanded="false" aria-controls="sf-biz">사업자정보 확인</button><a href="privacy.html" class="sf-strong">개인정보 처리방침</a><a href="disclaimer.html">면책공고</a></nav></div>
+    <dl class="sf-biz" id="sf-biz" hidden>
+      <div><dt>상호</dt><dd>이지스세무회계컨설팅</dd></div>
+      <div><dt>대표자</dt><dd>남궁찬호</dd></div>
+      <div><dt>사업자등록번호</dt><dd>881-01-03612</dd></div>
+      <div><dt>주소</dt><dd>서울특별시 강동구 고덕비즈밸리로 26, B동 226호 (강동U1센터)</dd></div>
+      <div><dt>전화</dt><dd><a href="tel:02-6072-0526">02-6072-0526</a></dd></div>
+      <div><dt>이메일</dt><dd><a href="mailto:mail@aegistax.kr">mail@aegistax.kr</a></dd></div>
+    </dl>
+    <p class="sf-copy">이 사이트의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재·재배포 및 AI 학습 등에 이용할 수 없습니다.</p>
   </div>
+<style>
+footer.sf,footer.sf *{font-size:13px !important; font-weight:400 !important; color:var(--ink-faint) !important;}
+footer.sf{line-height:1.5;}
+.sf-row{display:flex; justify-content:space-between; align-items:center; gap:8px 24px; flex-wrap:wrap;}
+.sf-links{display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px;}
+.sf-links a{text-decoration:none;}
+.sf-links a:hover,.sf-biz-btn:hover{text-decoration:underline; text-underline-offset:3px;}
+.sf-biz-btn{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:4px;}
+.sf-biz-btn::after{content:""; width:5px; height:5px; border-right:1px solid currentColor; border-bottom:1px solid currentColor; transform:rotate(45deg); margin:-3px 0 0 2px; transition:transform .2s;}
+.sf-biz-btn[aria-expanded="true"]::after{transform:rotate(-135deg); margin-top:3px;}
+.sf-biz-btn:focus-visible{outline:2px solid var(--ink-faint); outline-offset:3px; border-radius:2px;}
+.sf-biz{margin:12px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 24px;}
+.sf-biz[hidden]{display:none;}
+.sf-biz div{display:flex; gap:12px; min-width:0;} .sf-biz dt{flex:none; width:96px;} .sf-biz dd{margin:0; word-break:keep-all;} .sf-biz a{text-decoration:none;}
+.sf-copy{margin:10px 0 0 !important;}
+@media (max-width:640px){.sf-row{flex-direction:column; align-items:flex-start;} .sf-biz{grid-template-columns:1fr;}}
+</style>
+<script>(function(){var b=document.querySelector('.sf-biz-btn'),d=document.getElementById('sf-biz');if(!b||!d)return;b.addEventListener('click',function(){var o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 </footer>
 <script>
 (function(){

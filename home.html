@@ -484,22 +484,38 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 </section>
 </div>
 
-<style>.ft-links{margin:8px 0 0; font-size:13px;} .ft-links a{color:var(--ink-faint); text-decoration:underline; text-underline-offset:3px;} .nav-link{text-decoration:none;} .nav-link::after{display:none;} .step-btn,.copy-btn,.calc-back,.form-dl-btn,.fm-pdf{border-radius:12px !important;} .seg{border-radius:12px !important;} .seg-btn{border-radius:8px !important;} footer{padding:28px 0 32px;} footer .office-box h3,footer .office-box .meta,footer .office-box .disclaimer{font-size:13px !important; font-weight:400 !important; color:var(--ink-faint) !important;} .office-box .meta{line-height:1.5; margin-top:6px;} .disclaimer{line-height:1.5; margin-top:10px; padding-top:10px; border-top:1px solid var(--line);}</style><footer>
+<style>.ft-links{margin:8px 0 0; font-size:13px;} .ft-links a{color:var(--ink-faint); text-decoration:underline; text-underline-offset:3px;} .nav-link{text-decoration:none;} .nav-link::after{display:none;} .step-btn,.copy-btn,.calc-back,.form-dl-btn,.fm-pdf{border-radius:12px !important;} .seg{border-radius:12px !important;} .seg-btn{border-radius:8px !important;} footer{padding:28px 0 32px;} footer .office-box h3,footer .office-box .meta,footer .office-box .disclaimer{font-size:13px !important; font-weight:400 !important; color:var(--ink-faint) !important;} .office-box .meta{line-height:1.5; margin-top:6px;} .disclaimer{line-height:1.5; margin-top:10px; padding-top:10px; border-top:1px solid var(--line);}</style><footer class="sf">
   <div class="wrap">
-    <div class="office-box">
-      <h3>이지스세무회계컨설팅</h3>
-      <div class="meta">
-        대표 세무사 : 남궁찬호 · 사업자등록번호: 881-01-03612<br>
-        서울 강동구 고덕비즈밸리로 26, B동 226호 (강동U1센터)<br>
-        02-6072-0526 · mail@aegistax.kr
-      </div>
-      <div class="disclaimer">
-        본 사이트에서 제공하는 정보는 참고자료로만 활용하시기 바라며, 정확한 판단 또는 계산은 세무사 상담을 통해 확인하시기 바랍니다.<br>
-        ⓒ 2026 이지스세무회계컨설팅
-      </div>
-      <p class="ft-links"><a href="privacy.html">개인정보 처리방침</a></p>
-    </div>
+    <div class="sf-row"><span class="sf-brand">© 이지스세무회계컨설팅</span>
+      <nav class="sf-links" aria-label="사이트 정보"><button type="button" class="sf-biz-btn" aria-expanded="false" aria-controls="sf-biz">사업자정보 확인</button><a href="privacy.html" class="sf-strong">개인정보 처리방침</a><a href="disclaimer.html">면책공고</a></nav></div>
+    <dl class="sf-biz" id="sf-biz" hidden>
+      <div><dt>상호</dt><dd>이지스세무회계컨설팅</dd></div>
+      <div><dt>대표자</dt><dd>남궁찬호</dd></div>
+      <div><dt>사업자등록번호</dt><dd>881-01-03612</dd></div>
+      <div><dt>주소</dt><dd>서울특별시 강동구 고덕비즈밸리로 26, B동 226호 (강동U1센터)</dd></div>
+      <div><dt>전화</dt><dd><a href="tel:02-6072-0526">02-6072-0526</a></dd></div>
+      <div><dt>이메일</dt><dd><a href="mailto:mail@aegistax.kr">mail@aegistax.kr</a></dd></div>
+    </dl>
+    <p class="sf-copy">이 사이트의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재·재배포 및 AI 학습 등에 이용할 수 없습니다.</p>
   </div>
+<style>
+footer.sf,footer.sf *{font-size:13px !important; font-weight:400 !important; color:var(--ink-faint) !important;}
+footer.sf{line-height:1.5;}
+.sf-row{display:flex; justify-content:space-between; align-items:center; gap:8px 24px; flex-wrap:wrap;}
+.sf-links{display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px;}
+.sf-links a{text-decoration:none;}
+.sf-links a:hover,.sf-biz-btn:hover{text-decoration:underline; text-underline-offset:3px;}
+.sf-biz-btn{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:4px;}
+.sf-biz-btn::after{content:""; width:5px; height:5px; border-right:1px solid currentColor; border-bottom:1px solid currentColor; transform:rotate(45deg); margin:-3px 0 0 2px; transition:transform .2s;}
+.sf-biz-btn[aria-expanded="true"]::after{transform:rotate(-135deg); margin-top:3px;}
+.sf-biz-btn:focus-visible{outline:2px solid var(--ink-faint); outline-offset:3px; border-radius:2px;}
+.sf-biz{margin:12px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 24px;}
+.sf-biz[hidden]{display:none;}
+.sf-biz div{display:flex; gap:12px; min-width:0;} .sf-biz dt{flex:none; width:96px;} .sf-biz dd{margin:0; word-break:keep-all;} .sf-biz a{text-decoration:none;}
+.sf-copy{margin:10px 0 0 !important;}
+@media (max-width:640px){.sf-row{flex-direction:column; align-items:flex-start;} .sf-biz{grid-template-columns:1fr;}}
+</style>
+<script>(function(){var b=document.querySelector('.sf-biz-btn'),d=document.getElementById('sf-biz');if(!b||!d)return;b.addEventListener('click',function(){var o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 </footer>
 <script>
 (function(){
@@ -623,7 +639,55 @@ if(up.length){var diff=Math.round((up[0].d-today)/864e5);dd.textContent=diff===0
 else{dd.textContent='이번 달 기한 완료';nx.textContent='다음 달 일정은 월간 세무에서 확인하세요';}
 function row(lab,cls,arr){if(!arr.length)return '';return '<div class="sc-row"><span class="sc-lab '+cls+'">'+lab+'</span><ul>'+arr.map(function(x){return '<li>'+x.l+' <em>'+(x.d.getMonth()+1)+'/'+x.d.getDate()+'</em></li>';}).join('')+'</ul></div>';}
 document.getElementById('sc-box').innerHTML=row('예정','up',up)+row('지난 일정','past',items.filter(function(x){return x.past;}));
-})();</script><style id="cta4">html body .topbar .topbar-inner .tb-cta{border-radius:4px !important;}</style><script id="fitfold">(function(){var hc=document.querySelector('.hc'),rc=document.querySelector('.rc'),sc=document.querySelector('.sc');if(!hc||!rc||!sc)return;
+})();</script><style id="cta4">html body .topbar .topbar-inner .tb-cta{border-radius:4px !important;}</style><style id="light">
+/* 홈 밝은 배경 */
+html body{background:#f5f7fb !important;}
+html body .zw::before{background:radial-gradient(38% 46% at 6% 4%,rgba(124,92,255,.16),transparent 70%),radial-gradient(34% 40% at 24% 12%,rgba(20,170,190,.14),transparent 70%),radial-gradient(30% 36% at 2% 30%,rgba(60,110,255,.12),transparent 70%),radial-gradient(40% 40% at 92% 8%,rgba(60,110,255,.08),transparent 70%),#f5f7fb !important;}
+/* 상단바 */
+html body .topbar{background-color:transparent !important; border-bottom:1px solid rgba(20,26,46,.08) !important;}
+html body .topbar .brand-logo-light{display:block !important;} html body .topbar .brand-logo-dark{display:none !important;}
+html body .topbar .topbar-inner .nav-group-btn,html body .topbar .topbar-inner .nav-link{color:#141a2e !important;}
+html body .topbar .topbar-inner .nav-group-btn:hover,html body .topbar .topbar-inner .nav-group:hover .nav-group-btn,html body .topbar .topbar-inner .nav-group.force-open .nav-group-btn,html body .topbar .topbar-inner .nav-link:hover{background:rgba(20,26,46,.06) !important; color:#141a2e !important;}
+html body .topbar .tb-cta{background:#1e2a44 !important; color:#fff !important;} html body .topbar .tb-cta:hover{background:#2c3a5e !important;}
+html body .topbar .tb-burger{color:#141a2e !important;}
+html body .topbar.is-scrolled{background-color:rgba(255,255,255,.94) !important; border-bottom:1px solid #e3e6ec !important; box-shadow:0 2px 14px rgba(15,31,92,.06) !important;}
+html body .topbar.m-open,html body .topbar.is-scrolled.m-open{background-color:#fff !important;}
+@media (max-width:640px){html body .topbar .topbar-inner .mega-nav .nav-group.m-exp .nav-dropdown a{color:#4b5468 !important;} html body .topbar .topbar-inner .mega-nav .nav-group.m-exp .nav-dropdown a:hover{background:#f1f3f7 !important; color:#141a2e !important;}}
+/* 메인 슬라이드 */
+html body .hc-tag{background:rgba(11,92,255,.08); color:#1a3fa8;}
+html body .hc h2{color:#141a2e !important;}
+html body .hc-txt p{color:#4b5468;}
+html body .hc-go{color:#141a2e !important; border-color:rgba(20,26,46,.22);} html body .hc-go:hover{background:rgba(20,26,46,.05);}
+html body .hc-panel{background:linear-gradient(160deg,#e7eeff 0%,#dde6fa 100%) !important;}
+html body .hc-cap{color:#1c2438 !important;}
+html body .hc-ui{box-shadow:0 12px 28px rgba(27,42,74,.14);} html body .hc-c2{box-shadow:0 18px 36px rgba(27,42,74,.2) !important;}
+html body .hc-mc{box-shadow:0 10px 24px rgba(27,42,74,.14);}
+html body .hc-app .ai{box-shadow:0 14px 30px rgba(27,42,74,.22), inset 0 1px 0 rgba(255,255,255,.25);} html body .hc-app b{color:#1c2438;}
+html body .ph{box-shadow:0 18px 40px rgba(27,42,74,.25);} html body .ph-chip{box-shadow:0 8px 18px rgba(27,42,74,.2);}
+html body .hc-tab{color:rgba(20,26,46,.45);} html body .hc-tab:hover,html body .hc-tab.on{color:#141a2e;} html body .hc-tab:focus-visible{outline-color:#141a2e;}
+html body .hc-bar{background:rgba(20,26,46,.12);}
+html body .ph-lb{color:#1c2438 !important;}
+/* 추천 콘텐츠 */
+html body .rc-h{color:#141a2e !important;}
+html body .rc-item{border-left-color:rgba(20,26,46,.1);}
+html body .rc-c{color:#0b5cff;} html body .rc-t{color:#141a2e;} html body .rc-d{color:#5b6478;}
+@media (max-width:560px){html body .rc-item{border-top-color:rgba(20,26,46,.1);}}
+/* 월간 세무 카드 */
+html body .sc-card{background:#fff; border-color:#e3e6ec; color:#1c2438; box-shadow:0 8px 24px rgba(27,42,74,.06);}
+html body .sc-t{color:#141a2e !important;} html body .sc-u{color:#7b8496;}
+html body .sc-go{color:#4b5468 !important;} html body .sc-go:hover{color:#141a2e !important;}
+html body .sc-ic,html body .sc-ic.warn{background:#22b45a !important;} html body .sc-ic svg{stroke:#fff;}
+html body .sc-mid b{color:#141a2e;} html body .sc-mid span:last-child,html body .sc-mid span#sc-next{color:#4b5468;}
+html body .sc-track{background:#e6e9f0;} html body .sc-fill{background:#22b45a !important;}
+html body .sc-today{background:#141a2e; box-shadow:0 0 0 3px rgba(20,26,46,.12);}
+html body .sc-mk i{background:#fff; border-color:#22b45a !important;} html body .sc-mk.past i{background:#22b45a !important; border:2px solid #fff !important;}
+html body .sc-mk em{color:#4b5468;} html body .sc-mk.past em{color:#a0a7b6 !important;}
+html body .sc-ends{color:#a0a7b6;}
+html body .sc-box{background:#f3f5f9;}
+html body .sc-row li{color:#1c2438;} html body .sc-row li em{color:#8a93a6;}
+html body .sc-lab.up{color:#16a34a !important;} html body .sc-lab.past{color:rgba(22,163,74,.5) !important;}
+html body .sc-row:has(.sc-lab.past) li{color:#9aa3b5 !important;} html body .sc-row:has(.sc-lab.past) li em{color:#b5bccb !important;}
+</style><script id="fitfold">(function(){var hc=document.querySelector('.hc'),rc=document.querySelector('.rc'),sc=document.querySelector('.sc');if(!hc||!rc||!sc)return;
 function fit(){hc.style.paddingBottom='';rc.style.paddingBottom='';if(window.innerWidth<901)return;var top=sc.getBoundingClientRect().top+window.scrollY;var extra=window.innerHeight-top+24;if(extra<=0)return;
 var a=parseFloat(getComputedStyle(hc).paddingBottom),b=parseFloat(getComputedStyle(rc).paddingBottom);var x=Math.min(extra*0.4,64);hc.style.setProperty('padding-bottom',(a+x)+'px','important');rc.style.setProperty('padding-bottom',(b+extra-x)+'px','important');}
 fit();window.addEventListener('load',fit);var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120);});})();</script></body></html>
