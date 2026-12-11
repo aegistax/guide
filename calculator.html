@@ -433,16 +433,24 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
           <div class="step-nav"><span></span><button type="button" class="step-btn primary" data-act="next">다음</button></div>
         </div>
         <div class="ins-step" data-step="2" hidden>
-          <div class="q-group" data-q="직원이 사업주와 함께 사는 가족">
-            <div class="q-title"><span class="qn">Q1</span>이 직원이 대표님(사업주)과 같은 집에 사는 가족인가요?</div>
+          <div class="q-group" id="ins-q-ceo" data-q="법인 대표자 본인 급여">
+            <div class="q-title"><span class="qn">Q1</span>누구의 급여를 계산하나요?</div>
+            <div class="q-desc">법인 대표이사 본인의 급여라면 '법인 대표자 본인'을 선택하세요. 대표이사는 근로자가 아니어서 고용보험·산재보험이 적용되지 않고, 국민연금·건강보험만 적용됩니다.</div>
+            <div class="yn-row">
+              <label class="yn"><input type="radio" name="ins-ceo-q" value="no" checked><span>직원 급여예요</span></label>
+              <label class="yn"><input type="radio" name="ins-ceo-q" id="ins-ceo" value="yes"><span>법인 대표자 본인 급여예요</span></label>
+            </div>
+          </div>
+          <div class="q-group" id="ins-q-family" data-q="직원이 사업주와 함께 사는 가족">
+            <div class="q-title"><span class="qn">Q2</span>이 직원이 대표님(사업주)과 같은 집에 사는 가족인가요?</div>
             <div class="q-desc">배우자·부모·자녀·형제자매처럼 사업주와 함께 살면서 일하는 친족이면 '예'를 선택하세요. 이 경우 원칙적으로 고용보험·산재보험이 적용되지 않습니다.</div>
             <div class="yn-row">
               <label class="yn"><input type="radio" name="ins-family-q" id="ins-family" value="yes"><span>예, 함께 사는 가족이에요</span></label>
               <label class="yn"><input type="radio" name="ins-family-q" value="no" checked><span>아니요, 일반 직원이에요</span></label>
             </div>
           </div>
-          <div class="q-group" data-q="두루누리 지원 대상">
-            <div class="q-title"><span class="qn">Q2</span>두루누리 사회보험료 지원을 받을 수 있는 직원인가요?</div>
+          <div class="q-group" id="ins-q-dulunuri" data-q="두루누리 지원 대상">
+            <div class="q-title"><span class="qn">Q3</span>두루누리 사회보험료 지원을 받을 수 있는 직원인가요?</div>
             <div class="q-desc">아래 조건에 <strong>모두</strong> 해당하면 '예'를 선택하세요. 국민연금·고용보험료의 80%가 지원됩니다(월 지원 한도: 국민연금 근로자·사업주 각 87,400원, 고용보험 근로자 16,560원·사업주 21,160원). 잘 모르겠으면 '아니요'로 두고, 신청 전 근로복지공단에서 대상 여부를 확인하세요.</div>
             <ul class="q-checks">
               <li>상시 근로자 수 10명 미만 사업장이다</li>
@@ -455,6 +463,14 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
               <label class="yn"><input type="radio" name="ins-dulunuri-q" value="no" checked><span>아니요 / 잘 모르겠어요</span></label>
             </div>
           </div>
+          <div class="q-group" id="ins-q-60" data-q="만 60세 이상">
+            <div class="q-title"><span class="qn">Q4</span>급여를 받는 분이 만 60세 이상인가요?</div>
+            <div class="q-desc">국민연금은 만 18세 이상 60세 미만만 의무 가입 대상이라, 만 60세가 되면 보험료를 내지 않습니다. 건강보험·장기요양보험은 나이와 관계없이 그대로 냅니다.</div>
+            <div class="yn-row">
+              <label class="yn"><input type="radio" name="ins-60-q" id="ins-60" value="yes"><span>예, 만 60세 이상이에요</span></label>
+              <label class="yn"><input type="radio" name="ins-60-q" value="no" checked><span>아니요</span></label>
+            </div>
+          </div>
           <div class="step-nav"><button type="button" class="step-btn" data-act="prev">이전</button><button type="button" class="step-btn primary" data-act="next">다음</button></div>
         </div>
         <div class="ins-step" data-step="3" hidden>
@@ -463,6 +479,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
           <div class="dl-badge" id="ins-dl-badge" hidden>두루누리 지원 80% 경감 적용 중</div>
           <div class="dl-badge" id="ins-dl-warn" style="background:#fdecea; color:#b3261e;" hidden>월 보수 270만원 이상 — 두루누리 지원 대상이 아니어서 경감이 적용되지 않았습니다</div>
           <div class="dl-badge" id="ins-family-badge" hidden>동거친족 — 고용보험·산재보험 미적용</div>
+          <div class="dl-badge" id="ins-ceo-badge" hidden>법인 대표자 본인 — 고용보험·산재보험 미적용</div>
+          <div class="dl-badge" id="ins-60-badge" hidden>만 60세 이상 — 국민연금 미적용</div>
           <div class="ins-eq">
             <div class="ins-summary-col eq-box">
               <div class="ins-summary-label">세전 급여</div>
@@ -484,8 +502,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
 
           <h4 class="ins-sec-title">세부 항목</h4>
           <div class="ins-table">
-            <div class="detail-row-head"><span>항목</span><span>직원 공제</span><span>사업주 부담</span></div>
-            <div class="detail-row"><span>국민연금 <button type="button" class="info-tip" aria-label="요율 보기" data-tip="근로자 4.75% · 사업주 4.75%">i</button></span><span id="ins-pension-emp">-</span><span id="ins-pension-er">-</span></div>
+            <div class="detail-row-head"><span>항목</span><span id="ins-h-emp">직원 공제</span><span id="ins-h-er">사업주 부담</span></div>
+            <div class="detail-row" id="ins-pension-row"><span>국민연금 <button type="button" class="info-tip" aria-label="요율 보기" data-tip="근로자 4.75% · 사업주 4.75%">i</button></span><span id="ins-pension-emp">-</span><span id="ins-pension-er">-</span></div>
             <div class="detail-row"><span>건강보험 <button type="button" class="info-tip" aria-label="요율 보기" data-tip="근로자 3.595% · 사업주 3.595%">i</button></span><span id="ins-health-emp">-</span><span id="ins-health-er">-</span></div>
             <div class="detail-row"><span>장기요양보험 <button type="button" class="info-tip" aria-label="요율 보기" data-tip="건강보험료 × 13.14% (2026년 11월 보험료부터, 근로자·사업주 각각)">i</button></span><span id="ins-ltc-emp">-</span><span id="ins-ltc-er">-</span></div>
             <div class="detail-row" id="ins-employment-row"><span>고용보험 <button type="button" class="info-tip" aria-label="요율 보기" data-tip="근로자 0.9% · 사업주 1.15% (실업급여 0.9% + 고용안정·직업능력개발 0.25%, 150인 미만 기준)">i</button></span><span id="ins-employment-emp">-</span><span id="ins-employment-er">-</span></div>
@@ -493,11 +511,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
             <div class="detail-row sub"><span>4대보험 소계</span><span id="ins-emp-total">-</span><span id="ins-er-total">-</span></div>
             <div class="detail-row"><span>소득세 <button type="button" class="info-tip" aria-label="요율 보기" data-tip="2026.03.01 시행 근로소득 간이세액표 기준 (공제대상 가족 수 1명(본인) 가정)">i</button></span><span id="ins-income-tax">-</span><span>—</span></div>
             <div class="detail-row"><span>지방소득세 <button type="button" class="info-tip" aria-label="요율 보기" data-tip="소득세의 10% (10원 미만 절사)">i</button></span><span id="ins-local-tax">-</span><span>—</span></div>
-            <div class="detail-row sum"><span>직원 총 공제액</span><span id="ins-total-deduct-d">-</span><span>—</span></div>
+            <div class="detail-row sum"><span id="ins-h-total">직원 총 공제액</span><span id="ins-total-deduct-d">-</span><span>—</span></div>
           </div>
           <p class="result-note" id="ins-note-nettax">※ 소득세는 2026.03.01 시행 근로소득 간이세액표(원천징수 100% 기준)에서 공제대상 가족 수를 본인 1명으로 가정해 산출한 금액입니다. 부양가족·자녀가 있거나 개인별 원천징수 선택 비율(80%·120%)이 다르면 실제 공제액과 다를 수 있습니다.</p>
           <p class="result-note" id="ins-note-default">국민연금은 기준소득월액 하한 41만원 · 상한 659만원 구간에서 계산됩니다. 각 보험료는 10원 미만을 절사했습니다. 고용보험 사업주 부담분은 실업급여 0.9%에 고용안정·직업능력개발사업 0.25%(150인 미만 사업장 기준)를 더해 계산했으며, 산재보험료율은 업종별로 다릅니다.</p>
           <p class="result-note" id="ins-note-family" hidden>동거친족은 원칙적으로 근로기준법상 근로자로 보지 않아 고용보험·산재보험 가입 대상에서 제외됩니다(단, 인사·노무 관리를 받고 급여를 지급받는 등 실질 근로자성이 인정되어 근로복지공단 승인을 받은 경우는 예외적으로 가입 가능). 국민연금·건강보험은 동일하게 적용됩니다.</p>
+          <p class="result-note" id="ins-note-ceo" hidden>법인 대표이사는 근로기준법상 근로자가 아니어서 고용보험·산재보험 가입 대상이 아닙니다. 국민연금·건강보험은 법인 사업장가입자로 직원과 같은 요율로 적용되며, 보험료는 대표자 본인과 법인이 절반씩 부담합니다. 산재보험은 중소기업 사업주 특례로 임의 가입할 수 있습니다.</p>
+          <p class="result-note" id="ins-note-60" hidden>국민연금은 만 60세가 되는 날의 다음 날 가입자 자격을 잃어 보험료를 내지 않습니다. 가입 기간을 늘리려면 본인이 신청해 만 65세 전까지 임의계속가입할 수 있으며, 이 경우 보험료는 본인이 전액 부담합니다.</p>
         </div>
           <div class="step-nav" style="margin-top:16px;"><button type="button" class="step-btn" data-act="prev">이전</button><button type="button" class="step-btn" data-act="restart">처음부터 다시</button></div>
         </div>
@@ -804,22 +824,32 @@ footer.sf{line-height:1.5;}
     return Math.max(tax - credit, 0);
   }
 
+  // 법인 대표자 선택 시 동거친족·두루누리 질문 숨기고 질문 번호 다시 매김
+  function syncQ(){
+    const ceo = document.getElementById('ins-ceo').checked;
+    ['ins-q-family','ins-q-dulunuri'].forEach(id=>{ const g = document.getElementById(id); if(g) g.hidden = ceo; });
+    let k = 0;
+    document.querySelectorAll('.ins-step[data-step="2"] .q-group').forEach(g=>{ if(!g.hidden){ k++; const q = g.querySelector('.qn'); if(q) q.textContent = 'Q' + k; } });
+  }
   function calcInsurance(){
     const salary = num('ins-salary');
     const nontax = num('ins-nontax');
     const insBase = Math.max(salary - nontax, 0); // 보험료·세금 산정 기준(비과세 제외)
     const dulunuri = document.getElementById('ins-dulunuri').checked;
-    const isFamily = document.getElementById('ins-family').checked;
+    const isCeo = document.getElementById('ins-ceo').checked;
+    const isFamily = !isCeo && document.getElementById('ins-family').checked;
+    const isOver60 = document.getElementById('ins-60').checked;
+    const noEmp = isFamily || isCeo; // 고용·산재 미적용
     const pensionBase = Math.min(Math.max(insBase, 410000), 6590000);
-    let pension = floorTo10(pensionBase * 0.0475);
+    let pension = isOver60 ? 0 : floorTo10(pensionBase * 0.0475);
     const health = floorTo10(insBase * 0.03595);
     // 장기요양보험료 = 건강보험료 × (장기요양보험료율 ÷ 건강보험료율, 소수점 다섯째 자리 반올림) — 노인장기요양보험법 제9조, 2026년 11월 보험료부터
     const LTC_RATIO = Math.round(0.9448 / 7.19 * 10000) / 10000; // 0.1314 (13.14%)
     const ltc = floorTo10(health * LTC_RATIO);
-    let employmentEmp = isFamily ? 0 : floorTo10(insBase * 0.009);
-    let employmentEr = isFamily ? 0 : floorTo10(insBase * 0.0115); // 실업급여 0.9% + 고용안정·직업능력개발 0.25%(150인 미만)
-    const industrial = isFamily ? 0 : floorTo10(insBase * 0.0147);
-    const dlEligible = dulunuri && insBase < DULUNURI_LIMIT;
+    let employmentEmp = noEmp ? 0 : floorTo10(insBase * 0.009);
+    let employmentEr = noEmp ? 0 : floorTo10(insBase * 0.0115); // 실업급여 0.9% + 고용안정·직업능력개발 0.25%(150인 미만)
+    const industrial = noEmp ? 0 : floorTo10(insBase * 0.0147);
+    const dlEligible = !isCeo && dulunuri && insBase < DULUNURI_LIMIT;
     // 두루누리: 보험료의 80% 지원, 단 월 지원액 한도 적용
     // 국민연금 근로자·사업주 각 87,400원 / 고용보험 근로자 16,560원, 사업주 21,160원
     const dlSupport = (amt, cap) => Math.min(amt * 0.8, cap);
@@ -828,7 +858,7 @@ footer.sf{line-height:1.5;}
       const pSup = dlSupport(pension, DL_CAP_PENSION);
       if(pension * 0.8 > DL_CAP_PENSION) dlCapped = true;
       pension = floorTo10(pension - pSup);
-      if(!isFamily){
+      if(!noEmp){
         if(employmentEmp * 0.8 > DL_CAP_EMP_WORKER || employmentEr * 0.8 > DL_CAP_EMP_OWNER) dlCapped = true;
         employmentEmp = floorTo10(employmentEmp - dlSupport(employmentEmp, DL_CAP_EMP_WORKER));
         employmentEr = floorTo10(employmentEr - dlSupport(employmentEr, DL_CAP_EMP_OWNER));
@@ -836,22 +866,30 @@ footer.sf{line-height:1.5;}
     }
     const empTotal = pension + health + ltc + employmentEmp;
     const erTotal = pension + health + ltc + employmentEr + industrial;
-    document.getElementById('ins-pension-emp').textContent = fmt(pension);
-    document.getElementById('ins-pension-er').textContent = fmt(pension);
+    document.getElementById('ins-pension-emp').textContent = isOver60 ? '미적용' : fmt(pension);
+    document.getElementById('ins-pension-er').textContent = isOver60 ? '미적용' : fmt(pension);
+    document.getElementById('ins-pension-row').style.opacity = isOver60 ? '.5' : '1';
     document.getElementById('ins-health-emp').textContent = fmt(health);
     document.getElementById('ins-health-er').textContent = fmt(health);
     document.getElementById('ins-ltc-emp').textContent = fmt(ltc);
     document.getElementById('ins-ltc-er').textContent = fmt(ltc);
-    document.getElementById('ins-employment-emp').textContent = isFamily ? '미적용' : fmt(employmentEmp);
-    document.getElementById('ins-employment-er').textContent = isFamily ? '미적용' : fmt(employmentEr);
-    document.getElementById('ins-industrial-er').textContent = isFamily ? '미적용' : fmt(industrial);
-    document.getElementById('ins-employment-row').style.opacity = isFamily ? '.5' : '1';
-    document.getElementById('ins-industrial-row').style.opacity = isFamily ? '.5' : '1';
+    document.getElementById('ins-employment-emp').textContent = noEmp ? '미적용' : fmt(employmentEmp);
+    document.getElementById('ins-employment-er').textContent = noEmp ? '미적용' : fmt(employmentEr);
+    document.getElementById('ins-industrial-er').textContent = noEmp ? '미적용' : fmt(industrial);
+    document.getElementById('ins-employment-row').style.opacity = noEmp ? '.5' : '1';
+    document.getElementById('ins-industrial-row').style.opacity = noEmp ? '.5' : '1';
     document.getElementById('ins-dl-badge').hidden = !dlEligible;
     document.getElementById('ins-dl-badge').textContent = dlCapped ? '두루누리 지원 적용 중 (80% 또는 월 지원 한도 중 적은 금액)' : '두루누리 지원 80% 경감 적용 중';
-    document.getElementById('ins-dl-warn').hidden = !(dulunuri && !dlEligible);
+    document.getElementById('ins-dl-warn').hidden = !(!isCeo && dulunuri && !dlEligible);
+    document.getElementById('ins-ceo-badge').hidden = !isCeo;
+    document.getElementById('ins-h-emp').textContent = isCeo ? '대표자 공제' : '직원 공제';
+    document.getElementById('ins-h-er').textContent = isCeo ? '법인 부담' : '사업주 부담';
+    document.getElementById('ins-h-total').textContent = isCeo ? '대표자 총 공제액' : '직원 총 공제액';
+    document.getElementById('ins-60-badge').hidden = !isOver60;
+    document.getElementById('ins-note-ceo').hidden = !isCeo;
+    document.getElementById('ins-note-60').hidden = !isOver60;
     document.getElementById('ins-family-badge').hidden = !isFamily;
-    document.getElementById('ins-note-default').hidden = isFamily;
+    document.getElementById('ins-note-default').hidden = noEmp;
     document.getElementById('ins-note-family').hidden = !isFamily;
     document.getElementById('ins-emp-total').textContent = fmt(empTotal);
     document.getElementById('ins-er-total').textContent = fmt(erTotal);
@@ -1011,7 +1049,7 @@ footer.sf{line-height:1.5;}
     el.addEventListener('input', ()=>{ calcInsurance(); });
     el.addEventListener('blur', ()=>{ tidyInput(el); });
   });
-  document.querySelectorAll('input[name="ins-dulunuri-q"], input[name="ins-family-q"]').forEach(el=>{ el.addEventListener('change', ()=>{ calcInsurance(); }); });
+  document.querySelectorAll('input[name="ins-dulunuri-q"], input[name="ins-family-q"], input[name="ins-ceo-q"], input[name="ins-60-q"]').forEach(el=>{ el.addEventListener('change', ()=>{ syncQ(); calcInsurance(); }); });
   ['wh-wage','wh-hours'].forEach(id=>{
     const el = document.getElementById(id);
     el.addEventListener('input', ()=>{ calcWeeklyHoliday(); });
@@ -1042,7 +1080,7 @@ footer.sf{line-height:1.5;}
 
   setupDetailToggle('ins-detail-toggle', 'ins-detail-panel');
 
-  // 4대보험료 계산기: 3단계 (월 급여 입력 → 동거친족·두루누리 선택 → 결과)
+  // 4대보험료 계산기: 3단계 (월 급여 입력 → 대상·동거친족·두루누리·나이 선택 → 결과)
   (function(){
     const steps = Array.from(document.querySelectorAll('.ins-step'));
     const items = document.querySelectorAll('#ins-stepper li');
@@ -1060,11 +1098,15 @@ footer.sf{line-height:1.5;}
         calcInsurance();
         const bits = ['월 급여 ' + document.getElementById('ins-salary').value + '원'];
         const nt = num('ins-nontax'); if(nt > 0) bits.push('비과세 ' + document.getElementById('ins-nontax').value + '원');
-        if(document.getElementById('ins-family').checked) bits.push('동거친족');
-        if(document.getElementById('ins-dulunuri').checked) bits.push('두루누리 지원');
+        const ceo = document.getElementById('ins-ceo').checked;
+        if(ceo) bits.push('법인 대표자 본인');
+        if(!ceo && document.getElementById('ins-family').checked) bits.push('동거친족');
+        if(!ceo && document.getElementById('ins-dulunuri').checked) bits.push('두루누리 지원');
+        if(document.getElementById('ins-60').checked) bits.push('만 60세 이상');
         document.getElementById('ins-recap').textContent = bits.join(' · ');
       }
       if(n === 2){
+        syncQ();
         const st = document.getElementById('ins-dl-pay-state');
         const base = Math.max(num('ins-salary') - num('ins-nontax'), 0);
         const ok = base < 2700000;
@@ -1301,6 +1343,7 @@ footer.sf{line-height:1.5;}
       }
     });
     Array.prototype.forEach.call(body.querySelectorAll('.q-group[data-q]'), function(g){
+      if(g.hidden) return;
       var q = g.getAttribute('data-q'); var c = g.querySelector('input[type="radio"]:checked');
       if(q && c) lines.push('- ' + q + ': ' + (c.value === 'yes' ? '예' : '아니요'));
     });
