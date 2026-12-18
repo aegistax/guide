@@ -540,4 +540,10 @@ window.addEventListener("resize",function(){if(!mob())reset();});})();</script><
   .fl-btns .fl-btn{flex:1 1 0;min-width:120px}
   .fl-toast{left:16px;right:16px;bottom:16px;max-width:none}
 }
+/* 아래 의견 보내기 폼: 서식 목록과 같은 폭·위치 */
+.fl-wrap ~ .sg-sec{padding-top:0 !important}
+.fl-wrap ~ .sg-sec > .wrap{width:100%;box-sizing:border-box;max-width:1320px !important;margin:0 auto;padding:0 24px !important;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+.fl-wrap ~ .sg-sec > .wrap > .sg-box{grid-column:2;min-width:0;border-radius:14px !important}
+@media (max-width:900px){.fl-wrap ~ .sg-sec > .wrap{grid-template-columns:minmax(0,1fr);gap:0}.fl-wrap ~ .sg-sec > .wrap > .sg-box{grid-column:1}}
+@media (max-width:640px){.fl-wrap ~ .sg-sec > .wrap{padding:0 16px !important}}
 </style></body></html>
