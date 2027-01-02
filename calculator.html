@@ -1753,4 +1753,4 @@ items.forEach(function(li,i){li.addEventListener('mousedown',function(e){e.preve
 b.addEventListener('keydown',function(e){var k=e.key;if(ul.hidden){if(k==='ArrowDown'||k==='ArrowUp'||k==='Enter'||k===' '){e.preventDefault();open();}return;}
  if(k==='ArrowDown'){e.preventDefault();hi(cur+1);}else if(k==='ArrowUp'){e.preventDefault();hi(cur-1);}else if(k==='Enter'||k===' '){e.preventDefault();pick(cur);}else if(k==='Escape'){e.preventDefault();close(true);}else if(k==='Tab'){close();}});
 document.addEventListener('click',function(e){if(!w.contains(e.target))close();});sel.addEventListener('change',sync);sync();});})();</script>
-<link rel="stylesheet" href="css/biz.css?v=4" id="bz-css"><script id="bz-js">(function(){var t=document.querySelector(".topbar");if(!t)return;function f(){t.classList.toggle("bz-on",scrollY>4)}addEventListener("scroll",f,{passive:true});f()})();</script></body></html>
+<link rel="stylesheet" href="css/biz.css?v=5" id="bz-css"><script id="bz-js">(function(){var t=document.querySelector(".topbar");if(!t)return;function f(){t.classList.toggle("bz-on",scrollY>4)}addEventListener("scroll",f,{passive:true});f()})();</script></body></html>
