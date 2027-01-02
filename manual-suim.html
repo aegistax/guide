@@ -183,6 +183,7 @@
         <a href="contract.html">근로계약서 자동 작성</a>
       </div>
     </div>
+    <a class="nav-group-btn nav-link" href="#" data-soon>질문과 답변</a>
   </nav>
     <div class="topbar-actions"><a class="tb-cta" href="consult.html">상담하기</a>
       <button type="button" class="tb-burger" id="tb-burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mega-nav"><span></span><span></span><span></span></button>
@@ -278,7 +279,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
     <h2>자주 묻는 상황</h2>
     <ul>
       <li><b>이미 다른 세무대리인이 있어요.</b> 기존 세무대리인을 먼저 <b>해임</b>한 뒤 새로 동의해야 합니다. 「세무대리·납세관리 &gt; 나의 세무대리 관리 &gt; 나의 세무대리인 해임」에서 해임사유를 선택하고 「해임하기」를 누릅니다.</li>
-      <li><b>스마트폰으로 하고 싶어요.</b> 「국세청 홈택스 [손택스]」 앱에서 로그인한 뒤 전체메뉴의 「세무대리·납세관리」에서 기장대리(또는 신고대리) 수임동의를 선택합니다. 모바일은 기장대리와 신고대리가 나뉘어 있을 수 있으니 사무소 안내를 먼저 확인해 주세요.</li>
+      <li><b>스마트폰으로 하고 싶어요.</b> 「국세청 홈택스」 앱에서 로그인한 뒤 전체메뉴의 「세무대리·납세관리」에서 기장대리(또는 신고대리) 수임동의를 선택합니다. 모바일은 기장대리와 신고대리가 나뉘어 있을 수 있으니 사무소 안내를 먼저 확인해 주세요.</li>
       <li><b>화면이 설명과 달라요.</b> 홈택스 화면과 메뉴 이름은 개편되면서 바뀔 수 있습니다. 막히는 단계의 화면을 보내 주시면 안내해 드립니다.</li>
     </ul>
     <div class="gd-note">이 가이드는 홈택스 이용을 돕기 위한 일반 안내이며, 화면 구성은 국세청 사정에 따라 달라질 수 있습니다.</div>
@@ -358,4 +359,7 @@ function mob(){return window.innerWidth<=640;}
 nav.addEventListener("click",function(e){var b=e.target.closest(".nav-group-btn");if(!b||!mob())return;var g=b.closest(".nav-group");if(!g)return;e.stopPropagation();e.preventDefault();var open=g.classList.contains("m-exp");nav.querySelectorAll(".nav-group.m-exp").forEach(function(x){x.classList.remove("m-exp");});if(!open)g.classList.add("m-exp");},true);
 function reset(){nav.querySelectorAll(".nav-group.m-exp").forEach(function(x){x.classList.remove("m-exp");});}
 if(bg)bg.addEventListener("click",function(){setTimeout(function(){if(!bar.classList.contains("m-open"))reset();},0);});
-window.addEventListener("resize",function(){if(!mob())reset();});})();</script><style id="cta4">html body .topbar .topbar-inner .tb-cta{border-radius:4px !important;}</style><link rel="stylesheet" href="css/biz.css?v=5" id="bz-css"><script id="bz-js">(function(){var t=document.querySelector(".topbar");if(!t)return;function f(){t.classList.toggle("bz-on",scrollY>4)}addEventListener("scroll",f,{passive:true});f()})();</script></body></html>
+window.addEventListener("resize",function(){if(!mob())reset();});})();</script><style id="cta4">html body .topbar .topbar-inner .tb-cta{border-radius:4px !important;}</style><link rel="stylesheet" href="css/biz.css?v=5" id="bz-css"><script id="bz-js">(function(){var t=document.querySelector(".topbar");if(!t)return;function f(){t.classList.toggle("bz-on",scrollY>4)}addEventListener("scroll",f,{passive:true});f()})();</script><div id="soon-dlg" class="soon-bg" hidden><div class="soon-box" role="dialog" aria-modal="true" aria-labelledby="soon-t"><p class="soon-t" id="soon-t">준비 중입니다</p><p class="soon-d">질문과 답변 서비스는 지금 준비하고 있습니다.<br>궁금한 점은 상담 신청이나 카카오톡 채널로 문의해 주세요.</p><button type="button" class="soon-ok" id="soon-ok">확인</button></div></div>
+<style id="soon-css">.soon-bg{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,14,16,.5)}.soon-bg[hidden]{display:none!important}.soon-box{width:min(380px,100%);background:#fff;border-radius:16px;padding:30px 26px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25)}.soon-t{margin:0 0 10px;font-size:20px;font-weight:600;color:#0d0e10;letter-spacing:-.02em}.soon-d{margin:0 0 22px;font-size:14.5px;line-height:1.65;color:#4b4f56;word-break:keep-all}.soon-ok{width:100%;height:48px;border:0;border-radius:99px;background:#0d0e10;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}</style>
+<script id="soon-js">(function(){var d=document.getElementById("soon-dlg"),ok=document.getElementById("soon-ok");if(!d)return;function cl(){d.hidden=true}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-soon]");if(a){e.preventDefault();d.hidden=false;ok.focus();return}if(e.target===d)cl()});ok.addEventListener("click",cl);document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!d.hidden)cl()})})();</script>
+</body></html>
