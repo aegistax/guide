@@ -162,3 +162,11 @@ html body header.hero .hb-head{padding:32px 0 0 !important}
  html body header.hero .hb-head{padding-top:20px !important}
  html body header.hero .hero-lede,html body .bz-pghd>p,html body .hb-head .bz-lede{font-size:16px !important}
 }
+/* 모바일 메뉴 펼침: 메뉴는 로고 줄 아래로 */
+@media (max-width:640px){
+ html body div.topbar.m-open .topbar-inner{flex-wrap:wrap !important}
+ html body div.topbar.m-open .topbar-inner .brand{order:1}
+ html body div.topbar.m-open .topbar-inner .topbar-actions,html body div.topbar.m-open .topbar-inner a.tb-cta{order:2}
+ html body div.topbar.m-open .topbar-inner .tb-burger{order:2}
+ html body div.topbar.m-open .topbar-inner .mega-nav{order:3 !important;flex:0 0 100% !important;width:100%}
+}
