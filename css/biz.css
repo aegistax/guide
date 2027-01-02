@@ -137,3 +137,11 @@ html body nav.bc .bc-sep{width:14px !important;height:14px !important;flex:none;
 @media (max-width:640px){html body nav.bc .bc-in{width:calc(100% - 40px) !important;padding-top:12px !important;font-size:13px !important}html body nav.bc a,html body nav.bc span{font-size:13px !important}}
 html body footer.sf .wrap{max-width:1280px !important;width:min(1280px,100% - 48px) !important;padding-left:0 !important;padding-right:0 !important;margin:0 auto}
 @media (max-width:640px){html body footer.sf .wrap{width:calc(100% - 40px) !important}}
+/* 모바일 상단바: 로고·상담·메뉴 한 줄 */
+@media (max-width:640px){
+ html body div.topbar .topbar-inner{flex-wrap:nowrap !important;align-items:center !important;min-height:60px}
+ html body div.topbar div.topbar-inner a.tb-cta{display:inline-flex !important;align-items:center;justify-content:center;margin-left:auto !important;flex:none;height:36px !important;min-height:0 !important;padding:0 16px !important;font-size:0 !important;line-height:1 !important;border-radius:99px !important}
+ html body div.topbar div.topbar-inner a.tb-cta:after{content:"상담";font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+ html body div.topbar .tb-burger{margin-left:6px !important;margin-right:-8px !important;flex:none}
+ html body div.topbar .brand{flex:0 1 auto;min-width:0}
+}
