@@ -668,15 +668,18 @@ function mob(){return window.innerWidth<=640;}
 nav.addEventListener("click",function(e){var b=e.target.closest(".nav-group-btn");if(!b||!mob())return;var g=b.closest(".nav-group");if(!g)return;e.stopPropagation();e.preventDefault();var open=g.classList.contains("m-exp");nav.querySelectorAll(".nav-group.m-exp").forEach(function(x){x.classList.remove("m-exp");});if(!open)g.classList.add("m-exp");},true);
 function reset(){nav.querySelectorAll(".nav-group.m-exp").forEach(function(x){x.classList.remove("m-exp");});}
 if(bg)bg.addEventListener("click",function(){setTimeout(function(){if(!bar.classList.contains("m-open"))reset();},0);});
-window.addEventListener("resize",function(){if(!mob())reset();});})();</script><style id="cta4">html body .topbar .topbar-inner .tb-cta{border-radius:4px !important;}</style><style id="chip4">.hb-chip{border-radius:4px !important;}</style><style id="hbpic">.hb-pic{display:block;margin:-24px -24px 20px;border-bottom:1px solid #e3e6ec;border-radius:4px 4px 0 0;overflow:hidden;line-height:0}.hb-pic svg{width:100% !important;max-width:none !important;height:auto !important;margin:0 !important;display:block;aspect-ratio:16/9;transition:transform .3s}.hb-card{overflow:hidden}.hb-card:hover .hb-pic svg{transform:scale(1.03)}@media (max-width:640px){.hb-pic{margin:-20px -20px 18px}}</style><style id="bz-list">
+window.addEventListener("resize",function(){if(!mob())reset();});})();</script><style id="cta4">html body .topbar .topbar-inner .tb-cta{border-radius:4px !important;}</style><style id="chip4">.hb-chip{border-radius:4px !important;}</style><style id="hbpic">.hb-pic{display:block;margin:-24px -24px 20px;border-bottom:1px solid #e3e6ec;border-radius:4px 4px 0 0;overflow:hidden;line-height:0}.hb-pic svg{width:100% !important;max-width:none !important;height:auto !important;margin:0 !important;display:block;aspect-ratio:16/9;transition:transform .3s}.hb-card{overflow:hidden}.hb-card:hover .hb-pic svg{transform:scale(1.03)}@media (max-width:640px){.hb-pic{margin:-20px -20px 18px}}</style>
+
+
+
+
+<style id="bz-list">
 /* 세무·노무 가이드 목록: 블로그형 카드 */
-html body .bc .bc-in{max-width:1280px !important;width:min(1280px,100% - 48px)}
-html body .hb{max-width:1280px !important;width:min(1280px,100% - 48px);padding:0 !important}
+html body .bc .bc-in{max-width:var(--bz-mw) !important;width:min(var(--bz-mw),100% - 2*var(--bz-gx))}
+html body .hb{max-width:var(--bz-mw) !important;width:min(var(--bz-mw),100% - 2*var(--bz-gx));padding:0 !important}
 html body header.hero:has(.hb-head){padding:0 !important}
-html body header.hero .hb-head{padding:28px 0 0 !important}
 html body .bc .bc-in{padding-left:0 !important;padding-right:0 !important}
-html body header.hero .hb-head h1{font-size:56px !important}
-html body .hb-head .bz-lede{font-size:18px;line-height:1.65;color:#3d4046;max-width:760px;margin:16px 0 0;word-break:keep-all}
+html body .hb-head .bz-lede{max-width:760px;word-break:keep-all}
 html body .hb-filters{margin:28px 0 0 !important}
 html body .hb-chips{gap:8px !important}
 html body .hb-chips .hb-chip{background:#f0f0f2 !important;border:0 !important;color:#0d0e10 !important;font-size:15px !important;font-weight:500 !important;min-height:40px;padding:0 18px !important}
@@ -713,13 +716,11 @@ html body .hb-card.bz-off{display:none !important}
 .bz-pg button:disabled{color:#b4b7bd;cursor:default;background:none}
 @media (max-width:1100px){html body .hb-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}}
 @media (max-width:820px){html body .hb-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:44px 18px !important}html body .hb-grid.bz-feat .hb-card.bz-f1 h3{font-size:24px !important}}
-@media (max-width:640px){html body .hb,html body .bc .bc-in{width:calc(100% - 40px)}html body header.hero .hb-head{padding-top:16px !important}html body header.hero .hb-head h1{font-size:36px !important}html body .hb-head .bz-lede{font-size:16px}
+@media (max-width:640px){html body .hb,html body .bc .bc-in{width:calc(100% - 40px)}
  html body .hb-chips{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}html body .hb-chips::-webkit-scrollbar{display:none}
  html body .hb-bar{flex-direction:column-reverse;align-items:stretch !important;gap:14px !important}html body .hb-q{width:auto !important}
  html body .hb-grid{grid-template-columns:minmax(0,1fr) !important;gap:40px !important}html body .hb-grid.bz-feat .hb-card.bz-f1{grid-column:auto}html body .hb-grid.bz-feat .hb-card.bz-f1 h3{font-size:22px !important}}
-</style>
-
-<script id="bz-list-js">(function(){var g=document.querySelector(".hb-grid");if(!g)return;var cards=[].slice.call(g.querySelectorAll(".hb-card"));var pg=document.createElement("nav");pg.className="bz-pg";pg.setAttribute("aria-label","페이지");var em=document.getElementById("hb-empty");(em&&em.parentNode===g.parentNode?em:g).insertAdjacentElement("afterend",pg);var page=1,P1=19,PN=20;
+</style><script id="bz-list-js">(function(){var g=document.querySelector(".hb-grid");if(!g)return;var cards=[].slice.call(g.querySelectorAll(".hb-card"));var pg=document.createElement("nav");pg.className="bz-pg";pg.setAttribute("aria-label","페이지");var em=document.getElementById("hb-empty");(em&&em.parentNode===g.parentNode?em:g).insertAdjacentElement("afterend",pg);var page=1,P1=19,PN=20;
 function feat(){var a=document.querySelector("#hb-s [data-v='all']"),q=document.getElementById("hb-q");return (!a||a.getAttribute("aria-pressed")==="true")&&!(q&&q.value.trim());}
 function run(){var vis=cards.filter(function(c){return !c.hidden;});var f=feat();var pages=vis.length<=P1?1:1+Math.ceil((vis.length-P1)/PN);if(page>pages)page=pages||1;var s=page===1?0:P1+(page-2)*PN,e=page===1?P1:s+PN;
  cards.forEach(function(c){c.classList.remove("bz-off","bz-f1");});vis.forEach(function(c,i){if(i<s||i>=e)c.classList.add("bz-off");});
@@ -727,4 +728,4 @@ function run(){var vis=cards.filter(function(c){return !c.hidden;});var f=feat()
  if(pages<2){pg.hidden=true;pg.innerHTML="";return;}pg.hidden=false;var h='<button type="button" data-p="'+(page-1)+'"'+(page<2?' disabled':'')+'>← 이전</button>';for(var i=1;i<=pages;i++)h+='<button type="button" data-p="'+i+'"'+(i===page?' aria-current="page"':'')+'>'+i+'</button>';h+='<button type="button" data-p="'+(page+1)+'"'+(page>=pages?' disabled':'')+'>다음 →</button>';pg.innerHTML=h;}
 pg.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;page=+b.dataset.p;run();var t=document.querySelector(".hb-bar")||g;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-90,behavior:"smooth"});});
 var s=document.getElementById("hb-s");if(s)s.addEventListener("click",function(){page=1;setTimeout(run,0);});var q=document.getElementById("hb-q");if(q)q.addEventListener("input",function(){page=1;setTimeout(run,0);});run();})();</script>
-<link rel="stylesheet" href="css/biz.css?v=3" id="bz-css"><script id="bz-js">(function(){var t=document.querySelector(".topbar");if(!t)return;function f(){t.classList.toggle("bz-on",scrollY>4)}addEventListener("scroll",f,{passive:true});f()})();</script></body></html>
+<link rel="stylesheet" href="css/biz.css?v=4" id="bz-css"><script id="bz-js">(function(){var t=document.querySelector(".topbar");if(!t)return;function f(){t.classList.toggle("bz-on",scrollY>4)}addEventListener("scroll",f,{passive:true});f()})();</script></body></html>
