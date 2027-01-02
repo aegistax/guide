@@ -126,3 +126,14 @@ html body .sg-btn:hover:not(:disabled){background:#e4e5e8 !important}
 html body .sg-msg{color:#b4b7bd !important}html body .sg-msg.ok{color:#b9f3cb !important}html body .sg-msg.err{color:#ff9a9a !important}
 html body .sg-note{color:#8f939a !important}html body .sg-note a{color:#fff !important}
 @media (max-width:860px){html body .sg-box{grid-template-columns:minmax(0,1fr) !important;gap:28px !important;padding:36px 24px 30px !important}html body .sg-sec{padding:48px 0 64px !important}html body .sg-sec .wrap{width:calc(100% - 40px) !important}}
+
+/* ---------- 경로 표시(브레드크럼) 전 페이지 통일 ---------- */
+html body nav.bc{display:block !important;margin:0 !important;padding:0 !important;border:0 !important;background:#fff !important;position:static !important}
+html body nav.bc .bc-in{display:flex !important;align-items:center !important;flex-wrap:wrap;gap:4px 8px !important;max-width:1280px !important;width:min(1280px,100% - 48px) !important;margin:0 auto !important;padding:16px 0 0 !important;min-height:0 !important;font-size:14px !important;line-height:1.5 !important}
+html body nav.bc a,html body nav.bc span{font-size:14px !important;font-weight:400 !important;color:var(--ink-faint) !important;text-decoration:none !important;white-space:nowrap}
+html body nav.bc a:hover{color:var(--ink) !important;text-decoration:underline !important;text-underline-offset:3px}
+html body nav.bc .bc-cur{color:var(--ink) !important;font-weight:500 !important;white-space:normal;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+html body nav.bc .bc-sep{width:14px !important;height:14px !important;flex:none;color:#8c9097;margin:0 !important}
+@media (max-width:640px){html body nav.bc .bc-in{width:calc(100% - 40px) !important;padding-top:12px !important;font-size:13px !important}html body nav.bc a,html body nav.bc span{font-size:13px !important}}
+html body footer.sf .wrap{max-width:1280px !important;width:min(1280px,100% - 48px) !important;padding-left:0 !important;padding-right:0 !important;margin:0 auto}
+@media (max-width:640px){html body footer.sf .wrap{width:calc(100% - 40px) !important}}
